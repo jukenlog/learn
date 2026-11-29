@@ -57,6 +57,42 @@ const clips = [
     "topic": "歯車の回転",
     "src": "study-videos/math-se-6u-09-06.mp4",
     "poster": "study-videos/math-se-6u-09-06.jpg"
+  },
+  {
+    "id": "math-se-6u-11-01",
+    "unit": "6u-11",
+    "unitTitle": "第11回　流水算",
+    "label": "例題1",
+    "topic": "上り・下りの速さを求める",
+    "src": "study-videos/math-se-6u-11-01.mp4",
+    "poster": "study-videos/math-se-6u-11-01.jpg"
+  },
+  {
+    "id": "math-se-6u-11-02",
+    "unit": "6u-11",
+    "unitTitle": "第11回　流水算",
+    "label": "例題2",
+    "topic": "グラフから静水時と川の流れの速さを求める",
+    "src": "study-videos/math-se-6u-11-02.mp4",
+    "poster": "study-videos/math-se-6u-11-02.jpg"
+  },
+  {
+    "id": "math-se-6u-11-03",
+    "unit": "6u-11",
+    "unitTitle": "第11回　流水算",
+    "label": "例題3",
+    "topic": "流水算と比の利用（往復）",
+    "src": "study-videos/math-se-6u-11-03.mp4",
+    "poster": "study-videos/math-se-6u-11-03.jpg"
+  },
+  {
+    "id": "math-se-6u-11-04",
+    "unit": "6u-11",
+    "unitTitle": "第11回　流水算",
+    "label": "例題4",
+    "topic": "流水算と比の利用（船とボート）",
+    "src": "study-videos/math-se-6u-11-04.mp4",
+    "poster": "study-videos/math-se-6u-11-04.jpg"
   }
 ];
 const validIds = new Set(clips.map(c => c.id));
