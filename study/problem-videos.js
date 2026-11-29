@@ -45,8 +45,39 @@ const originalVideos = {
    startSeconds: 0,
    format: 'mp4'
   }
+ },
+ '6u-11': {
+  '例題1': {
+   label: '例題1',
+   videoId: 'math-se-6u-11-01',
+   url: 'study-videos/math-se-6u-11-01.mp4',
+   startSeconds: 0,
+   format: 'mp4'
+  },
+  '例題2': {
+   label: '例題2',
+   videoId: 'math-se-6u-11-02',
+   url: 'study-videos/math-se-6u-11-02.mp4',
+   startSeconds: 0,
+   format: 'mp4'
+  },
+  '例題3': {
+   label: '例題3',
+   videoId: 'math-se-6u-11-03',
+   url: 'study-videos/math-se-6u-11-03.mp4',
+   startSeconds: 0,
+   format: 'mp4'
+  },
+  '例題4': {
+   label: '例題4',
+   videoId: 'math-se-6u-11-04',
+   url: 'study-videos/math-se-6u-11-04.mp4',
+   startSeconds: 0,
+   format: 'mp4'
+  }
  }
 };
+const originalNarrationCredits = {'6u-9': 'ナレーション 音読さん'};
 const prepare=window.prepareAnswerReview,show=window.showAnswerReview;
 const preferenceKey='shin-math-problem-videos-enabled-v1';let enabled=false;
 try{enabled=window.localStorage?.getItem(preferenceKey)==='true'}catch{}
@@ -233,8 +264,9 @@ function bindExampleDialog(trigger, name, original) {
   prepareExampleVideo(dialog,trigger);
   const actions=dialog.querySelector('.answer-review-actions');if(actions)actions.hidden=true;
   const state=states.get(dialog);if(!state)return;
-  if(original&&!dialog.querySelector('.original-video-credit')){
-   const credit=document.createElement('small');credit.className='original-video-credit';credit.textContent='ナレーション 音読さん';dialog.append(credit);
+  const narrationCredit = originalNarrationCredits[state.unit];
+  if (original && narrationCredit && !dialog.querySelector('.original-video-credit')) {
+   const credit=document.createElement('small');credit.className='original-video-credit';credit.textContent=narrationCredit;dialog.append(credit);
   }
   state.revealed=true;state.section.hidden=false;dialog.showModal();
   state.start(state.video.clips?.[0]||state.video);
