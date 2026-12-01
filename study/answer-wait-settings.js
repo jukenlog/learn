@@ -21,7 +21,7 @@
   const save = document.createElement('button');
   save.type = 'button'; save.textContent = '待ち時間を保存';
   const note = document.createElement('p');
-  note.textContent = '0〜600秒で設定できます（初期設定は5秒）。次に開く解答画面から、このブラウザの全教材に適用します。0秒でも「解けた」などの状態の選択は必要です。';
+  note.textContent = '0〜600秒で設定できます（初期設定は5秒）。次に開く解答画面から、このブラウザの全教材に適用します。図の確認がある問題では、その画面で待ちます。0秒でも「解けた」などの状態の選択は必要です。';
   note.style.cssText = 'font-size:13px;color:#52677e';
   const status = document.createElement('p'); status.setAttribute('role', 'status');
   save.addEventListener('click', () => {

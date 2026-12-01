@@ -37,12 +37,14 @@ function keyFrom(trigger){const unit=trigger?.closest('.unit')?.id,row=trigger?.
 function panelFor(key,reveal,dialog){const answerSeconds=window.getAnswerWaitSeconds?.()??seconds;const panel=document.createElement('section');panel.className='thinking-gate';panel.innerHTML='<p class="thinking-time" role="status" aria-live="off"></p><p>ノートで考えてから、いまの状態を選んでください。</p><div class="thinking-choices" role="group" aria-label="考えた結果"><button type="button" data-result="solved">解けた</button><button type="button" data-result="partial">途中まで</button><button type="button" data-result="stuck">解けなかった</button></div><button type="button" class="thinking-hint" aria-expanded="false" hidden>考えるヒント</button><div class="thinking-hint-text" hidden></div><p class="thinking-instruction"></p>';
 const actions=reveal.closest('.answer-actions');if(actions)actions.before(panel);else reveal.before(panel);const time=panel.querySelector('.thinking-time'),message=panel.querySelector('.thinking-instruction'),hint=panel.querySelector('.thinking-hint'),hintText=panel.querySelector('.thinking-hint-text'),choices=[...panel.querySelectorAll('[data-result]')];let selection='',timer=null,hintUsedThisAttempt=false;renderHint(hintText,key);
 if(!starts.has(key))starts.set(key,Date.now());reveal.disabled=true;
+let diagramPending = false;
+let diagramConfirm = null;
 const update = () => {
  const left = Math.max(0,answerSeconds-Math.floor((Date.now() - starts.get(key)) / 1000));
  const tableIncomplete = riverTable && !riverTable.complete;
  const tableUnverified = riverTable && !riverTable.passed;
  for (const button of choices) {
-  button.disabled = Boolean(tableIncomplete || (tableUnverified && button.dataset.result !== 'stuck'));
+  button.disabled = Boolean(diagramPending || tableIncomplete || (tableUnverified && button.dataset.result !== 'stuck'));
  }
  if (choices.some(button => button.dataset.result === selection && button.disabled)) {
   selection = '';
@@ -51,22 +53,46 @@ const update = () => {
   hintText.hidden = true;
   hint.setAttribute('aria-expanded', 'false');
  }
- time.textContent = left ? `答えを開けるまで、あと${left}秒` : '考える時間が終わりました。';
- if (left) message.textContent = `あと${left}秒。考えた状態を選んでください。`;
+ const waitingForAnswer = !diagramConfirm && left > 0;
+ if (diagramConfirm) {
+  diagramConfirm.disabled = left > 0;
+  time.textContent = left ? `図を確認しよう。あと${left}秒` : '図の確認ができたら、下のボタンを押してね。';
+ } else {
+  time.textContent = left ? `答えを開けるまで、あと${left}秒` : '考える時間が終わりました。';
+ }
+ if (waitingForAnswer) message.textContent = `あと${left}秒。考えた状態を選んでください。`;
  else if (tableIncomplete) message.textContent = '４マスに入力してね。分からないところには「？」を入れられます。';
  else if (tableUnverified && selection !== 'stuck') message.textContent = '表が全部合うと「解けた」「途中まで」を選べます。難しいときは「解けなかった」を選んでね。';
  else if (!selection) message.textContent = '考えた状態を選んでください。';
  else message.textContent = '準備ができました。「答えを表示」を押してください。';
- reveal.disabled = left > 0 || !selection;
+ reveal.disabled = diagramPending || waitingForAnswer || !selection;
  if (!left) { clearInterval(timer); timer = null; }
 };
 const riverTable = window.createRiverSpeedTable?.(key, update);
-if (riverTable) time.after(riverTable.element, message);
+if (riverTable) {
+ time.after(riverTable.element, message);
+ const diagram = window.createRiverDiagramCheck?.(key, () => {
+  diagramPending = false;
+  diagram.hidden = true;
+  panel.classList.remove('river-diagram-first');
+  reveal.hidden = false;
+  update();
+  riverTable.element.querySelector('td button')?.focus();
+ });
+ if (diagram) {
+  diagramPending = true;
+  diagramConfirm = diagram.querySelector('.river-diagram-confirm');
+  panel.classList.add('river-diagram-first');
+  time.before(diagram);
+  diagramConfirm.before(time);
+  reveal.hidden = true;
+ }
+}
 choices.forEach(button=>button.addEventListener('click',()=>{selection=button.dataset.result;if(!hintUsedThisAttempt)clearHint(key);choices.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));hint.hidden=selection==='solved';if(hint.hidden){hintText.hidden=true;hint.setAttribute('aria-expanded','false')}update()}));
 hint.addEventListener('click',()=>{if(hint.hidden)return;hintText.hidden=!hintText.hidden;hint.setAttribute('aria-expanded',String(!hintText.hidden));if(!hintText.hidden){hintUsedThisAttempt=true;usedHint(key)}});
 reveal.addEventListener('click',()=>{if(reveal.disabled)return;panel.hidden=true;clearInterval(timer);timer=null},true);
 dialog.addEventListener('close',()=>{clearInterval(timer);timer=null;active.delete(dialog);panel.remove()},{once:true});
-update();timer=setInterval(update,250);return panel}
+timer=setInterval(update,250);update();return panel}
 const previous=window.prepareAnswerReview;
 window.prepareAnswerReview=(dialog,trigger)=>{previous?.(dialog,trigger);const key=keyFrom(trigger),reveal=dialog.querySelector('button[id^="answer-reveal"],.lower-answer-reveal');if(!key||!reveal)return;const old=states.get(dialog);old?.panel.remove();const panel=panelFor(key,reveal,dialog);states.set(dialog,{key,panel});active.set(dialog,{key});updateRating(key)};
 // Problem videos that open directly need the same gate.

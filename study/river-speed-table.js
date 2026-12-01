@@ -49,7 +49,7 @@
     const toggle = document.createElement('input');
     toggle.type = 'checkbox';
     toggle.checked = enabled;
-    label.append(toggle, document.createTextNode('第11回の上下静流の表チェックを使う'));
+    label.append(toggle, document.createTextNode('第11回の図と上下静流のチェックを使う'));
     const section = document.createElement('div');
     const note = document.createElement('p');
     note.textContent = '次に開く答え画面から適用します。';
