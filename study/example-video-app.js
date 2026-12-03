@@ -93,6 +93,42 @@ const clips = [
     "topic": "流水算と比の利用（船とボート）",
     "src": "study-videos/math-se-6u-11-04.mp4",
     "poster": "study-videos/math-se-6u-11-04.jpg"
+  },
+  {
+    "id": "math-se-6u-12-01",
+    "unit": "6u-12",
+    "unitTitle": "第12回　多角形の回転・転がり移動",
+    "label": "例題1",
+    "topic": "図形の回転移動（1）",
+    "src": "study-videos/math-se-6u-12-01.mp4",
+    "poster": "study-videos/math-se-6u-12-01.jpg"
+  },
+  {
+    "id": "math-se-6u-12-02",
+    "unit": "6u-12",
+    "unitTitle": "第12回　多角形の回転・転がり移動",
+    "label": "例題2",
+    "topic": "図形の回転移動（2）",
+    "src": "study-videos/math-se-6u-12-02.mp4",
+    "poster": "study-videos/math-se-6u-12-02.jpg"
+  },
+  {
+    "id": "math-se-6u-12-03",
+    "unit": "6u-12",
+    "unitTitle": "第12回　多角形の回転・転がり移動",
+    "label": "例題3",
+    "topic": "長方形の転がり移動",
+    "src": "study-videos/math-se-6u-12-03.mp4",
+    "poster": "study-videos/math-se-6u-12-03.jpg"
+  },
+  {
+    "id": "math-se-6u-12-04",
+    "unit": "6u-12",
+    "unitTitle": "第12回　多角形の回転・転がり移動",
+    "label": "例題4",
+    "topic": "三角形の転がり移動",
+    "src": "study-videos/math-se-6u-12-04.mp4",
+    "poster": "study-videos/math-se-6u-12-04.jpg"
   }
 ];
 const validIds = new Set(clips.map(c => c.id));
