@@ -129,6 +129,42 @@ const clips = [
     "topic": "三角形の転がり移動",
     "src": "study-videos/math-se-6u-12-04.mp4",
     "poster": "study-videos/math-se-6u-12-04.jpg"
+  },
+  {
+    "id": "math-se-6u-13-01",
+    "unit": "6u-13",
+    "unitTitle": "第13回　円の回転・転がり移動",
+    "label": "例題1",
+    "topic": "半円の回転移動",
+    "src": "study-videos/math-se-6u-13-01.mp4",
+    "poster": "study-videos/math-se-6u-13-01.jpg"
+  },
+  {
+    "id": "math-se-6u-13-02",
+    "unit": "6u-13",
+    "unitTitle": "第13回　円の回転・転がり移動",
+    "label": "例題2",
+    "topic": "長方形のまわりを転がる円",
+    "src": "study-videos/math-se-6u-13-02.mp4",
+    "poster": "study-videos/math-se-6u-13-02.jpg"
+  },
+  {
+    "id": "math-se-6u-13-03",
+    "unit": "6u-13",
+    "unitTitle": "第13回　円の回転・転がり移動",
+    "label": "例題3",
+    "topic": "折れ線に沿って転がる円",
+    "src": "study-videos/math-se-6u-13-03.mp4",
+    "poster": "study-videos/math-se-6u-13-03.jpg"
+  },
+  {
+    "id": "math-se-6u-13-04",
+    "unit": "6u-13",
+    "unitTitle": "第13回　円の回転・転がり移動",
+    "label": "例題4",
+    "topic": "おうぎ形のまわりを転がる円",
+    "src": "study-videos/math-se-6u-13-04.mp4",
+    "poster": "study-videos/math-se-6u-13-04.jpg"
   }
 ];
 const validIds = new Set(clips.map(c => c.id));

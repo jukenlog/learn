@@ -105,6 +105,36 @@ const originalVideos = {
    startSeconds: 0,
    format: 'mp4'
   }
+ },
+ '6u-13': {
+  '例題1': {
+   label: '例題1',
+   videoId: 'math-se-6u-13-01',
+   url: 'study-videos/math-se-6u-13-01.mp4',
+   startSeconds: 0,
+   format: 'mp4'
+  },
+  '例題2': {
+   label: '例題2',
+   videoId: 'math-se-6u-13-02',
+   url: 'study-videos/math-se-6u-13-02.mp4',
+   startSeconds: 0,
+   format: 'mp4'
+  },
+  '例題3': {
+   label: '例題3',
+   videoId: 'math-se-6u-13-03',
+   url: 'study-videos/math-se-6u-13-03.mp4',
+   startSeconds: 0,
+   format: 'mp4'
+  },
+  '例題4': {
+   label: '例題4',
+   videoId: 'math-se-6u-13-04',
+   url: 'study-videos/math-se-6u-13-04.mp4',
+   startSeconds: 0,
+   format: 'mp4'
+  }
  }
 };
 const originalNarrationCredits = {'6u-9': 'ナレーション 音読さん'};
