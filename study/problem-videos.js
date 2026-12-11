@@ -134,6 +134,13 @@ const originalVideos = {
    url: 'study-videos/math-se-6u-13-04.mp4',
    startSeconds: 0,
    format: 'mp4'
+  },
+  '例題5': {
+   label: '例題5',
+   videoId: 'math-se-6u-13-05',
+   url: 'study-videos/math-se-6u-13-05.mp4',
+   startSeconds: 0,
+   format: 'mp4'
   }
  }
 };

@@ -165,6 +165,15 @@ const clips = [
     "topic": "おうぎ形のまわりを転がる円",
     "src": "study-videos/math-se-6u-13-04.mp4",
     "poster": "study-videos/math-se-6u-13-04.jpg"
+  },
+  {
+    "id": "math-se-6u-13-05",
+    "unit": "6u-13",
+    "unitTitle": "第13回　円の回転・転がり移動",
+    "label": "例題5",
+    "topic": "円の転がりと回転数",
+    "src": "study-videos/math-se-6u-13-05.mp4",
+    "poster": "study-videos/math-se-6u-13-05.jpg"
   }
 ];
 const validIds = new Set(clips.map(c => c.id));
