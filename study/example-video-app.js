@@ -174,6 +174,42 @@ const clips = [
     "topic": "円の転がりと回転数",
     "src": "study-videos/math-se-6u-13-05.mp4",
     "poster": "study-videos/math-se-6u-13-05.jpg"
+  },
+  {
+    "id": "math-se-6u-14-01",
+    "unit": "6u-14",
+    "unitTitle": "第14回　図形の平行移動／おうぎ形の転がり移動",
+    "label": "例題1",
+    "topic": "平行移動したあとの図形",
+    "src": "study-videos/math-se-6u-14-01.mp4",
+    "poster": "study-videos/math-se-6u-14-01.jpg"
+  },
+  {
+    "id": "math-se-6u-14-02",
+    "unit": "6u-14",
+    "unitTitle": "第14回　図形の平行移動／おうぎ形の転がり移動",
+    "label": "例題2",
+    "topic": "平行移動と図形の重なり",
+    "src": "study-videos/math-se-6u-14-02.mp4",
+    "poster": "study-videos/math-se-6u-14-02.jpg"
+  },
+  {
+    "id": "math-se-6u-14-03",
+    "unit": "6u-14",
+    "unitTitle": "第14回　図形の平行移動／おうぎ形の転がり移動",
+    "label": "例題3",
+    "topic": "平行移動と図形の重なりのグラフ",
+    "src": "study-videos/math-se-6u-14-03.mp4",
+    "poster": "study-videos/math-se-6u-14-03.jpg"
+  },
+  {
+    "id": "math-se-6u-14-04",
+    "unit": "6u-14",
+    "unitTitle": "第14回　図形の平行移動／おうぎ形の転がり移動",
+    "label": "例題4",
+    "topic": "おうぎ形の転がり移動",
+    "src": "study-videos/math-se-6u-14-04.mp4",
+    "poster": "study-videos/math-se-6u-14-04.jpg"
   }
 ];
 const validIds = new Set(clips.map(c => c.id));
