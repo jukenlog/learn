@@ -172,6 +172,15 @@ const originalVideos = {
    startSeconds: 0,
    format: 'mp4'
   }
+ },
+ '6u-16': {
+  '例題1': {
+   label: '例題1',
+   videoId: 'math-se-6u-16-01',
+   url: 'study-videos/math-se-6u-16-01.mp4',
+   startSeconds: 0,
+   format: 'mp4'
+  }
  }
 };
 const originalNarrationCredits = {'6u-9': 'ナレーション 音読さん'};

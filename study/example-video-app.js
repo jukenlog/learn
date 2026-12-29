@@ -210,6 +210,15 @@ const clips = [
     "topic": "おうぎ形の転がり移動",
     "src": "study-videos/math-se-6u-14-04.mp4",
     "poster": "study-videos/math-se-6u-14-04.jpg"
+  },
+  {
+    "id": "math-se-6u-16-01",
+    "unit": "6u-16",
+    "unitTitle": "第16回　図形上の点の移動",
+    "label": "例題1",
+    "topic": "長方形の辺上の点の移動",
+    "src": "study-videos/math-se-6u-16-01.mp4",
+    "poster": "study-videos/math-se-6u-16-01.jpg"
   }
 ];
 const validIds = new Set(clips.map(c => c.id));
