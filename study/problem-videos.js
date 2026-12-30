@@ -180,6 +180,13 @@ const originalVideos = {
    url: 'study-videos/math-se-6u-16-01.mp4',
    startSeconds: 0,
    format: 'mp4'
+  },
+  '例題2': {
+   label: '例題2',
+   videoId: 'math-se-6u-16-02',
+   url: 'study-videos/math-se-6u-16-02.mp4',
+   startSeconds: 0,
+   format: 'mp4'
   }
  }
 };
