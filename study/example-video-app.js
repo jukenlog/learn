@@ -237,6 +237,15 @@ const clips = [
     "topic": "台形の辺の上を動く２つの点",
     "src": "study-videos/math-se-6u-16-03.mp4",
     "poster": "study-videos/math-se-6u-16-03.jpg"
+  },
+  {
+    "id": "math-se-6u-16-04",
+    "unit": "6u-16",
+    "unitTitle": "第16回　図形上の点の移動",
+    "label": "例題4",
+    "topic": "円周上を反対向きに動く２つの点",
+    "src": "study-videos/math-se-6u-16-04.mp4",
+    "poster": "study-videos/math-se-6u-16-04.jpg"
   }
 ];
 const validIds = new Set(clips.map(c => c.id));

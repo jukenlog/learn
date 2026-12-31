@@ -194,6 +194,13 @@ const originalVideos = {
    url: 'study-videos/math-se-6u-16-03.mp4',
    startSeconds: 0,
    format: 'mp4'
+  },
+  '例題4': {
+   label: '例題4',
+   videoId: 'math-se-6u-16-04',
+   url: 'study-videos/math-se-6u-16-04.mp4',
+   startSeconds: 0,
+   format: 'mp4'
   }
  }
 };
